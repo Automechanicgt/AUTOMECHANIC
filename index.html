@@ -1,0 +1,1590 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sistema de Cotización - AUTOMECHANIC GT</title><!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script><!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --accent: #00c3ff;
+      --accent-hover: #00a8db;
+      --bg: #0b0f14;
+      --card: #0f1720;
+      --card-light: #1a2332;
+      --muted: #94a3b8;
+      --text: #e6eef6;
+      --danger: #ff6b6b;
+      --danger-hover: #ff5252;
+      --success: #10b981;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(180deg, #06070a 0%, #0b0f14 100%);
+      color: var(--text);
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-container {
+      width: 100%;
+      min-height: 100%;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(0,195,255,0.08), rgba(0,195,255,0.02));
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .brand .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), #2dd4bf);
+      font-size: 32px;
+      color: #001217;
+      box-shadow: 0 8px 24px rgba(0,195,255,0.3);
+    }
+
+    .brand h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(90deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand p {
+      margin: 4px 0 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+    }
+
+    .section-title i {
+      font-size: 20px;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .copy-icon {
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      padding: 4px;
+    }
+
+    .copy-icon:hover {
+      color: var(--text);
+      transform: scale(1.1);
+    }
+
+    .copy-icon:active {
+      transform: scale(0.95);
+    }
+
+    .copied-feedback {
+      color: var(--success);
+      font-size: 12px;
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .copied-feedback.show {
+      opacity: 1;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 0 0 3px rgba(0,195,255,0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-bottom: 24px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .dynamic-section {
+      background: var(--card-light);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .dynamic-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 16px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-section {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dynamic-item-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .item-display {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: rgba(0,195,255,0.05);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .item-display .item-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .item-display .item-price {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #2dd4bf);
+      color: #001217;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,195,255,0.4);
+    }
+
+    .btn-add {
+      background: rgba(0,195,255,0.1);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-add:hover {
+      background: rgba(0,195,255,0.2);
+    }
+
+    .btn-remove {
+      background: rgba(255,107,107,0.1);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .btn-remove:hover {
+      background: rgba(255,107,107,0.2);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      margin-top: 24px;
+    }
+
+    .btn-finalizar {
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: white;
+    }
+
+    .btn-finalizar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16,185,129,0.4);
+    }
+
+    .btn-limpiar {
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: white;
+      margin-top: 12px;
+    }
+
+    .btn-limpiar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245,158,11,0.4);
+    }
+
+    .total-display {
+      background: linear-gradient(135deg, rgba(0,195,255,0.08), rgba(45,212,191,0.08));
+      padding: 24px;
+      border-radius: 12px;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .total-row span:last-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .grand-total {
+      font-weight: 700;
+      color: var(--text);
+      border-top: 2px solid rgba(255,255,255,0.2);
+      margin-top: 12px;
+      padding-top: 16px;
+      font-size: 20px;
+    }
+
+    .grand-total span:last-child {
+      color: var(--accent);
+      font-size: 24px;
+    }
+
+    .mensaje {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 500;
+      animation: slideIn 0.3s ease;
+    }
+
+    .mensaje.exito {
+      background: rgba(16,185,129,0.15);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .mensaje.error {
+      background: rgba(255,107,107,0.15);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .seccion-cliente {
+      display: none;
+      margin-top: 32px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(5,150,105,0.02));
+      border-radius: 16px;
+      border: 1px solid rgba(16,185,129,0.3);
+      animation: slideIn 0.4s ease;
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .brand {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+
+      .brand .logo {
+        width: 56px;
+        height: 56px;
+        font-size: 26px;
+      }
+
+      .brand h1 {
+        font-size: 20px;
+      }
+
+      .brand p {
+        font-size: 12px;
+      }
+
+      .section-title {
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+
+      .section-title i {
+        font-size: 18px;
+      }
+
+      .dynamic-item {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+
+      .dynamic-item-content {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .dynamic-section {
+        padding: 14px;
+        margin-bottom: 20px;
+      }
+
+      .item-display {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px;
+      }
+
+      .item-display > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        display: flex;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+
+      .btn-remove {
+        width: auto;
+        padding: 8px 12px;
+      }
+
+      .total-display {
+        padding: 16px;
+        margin-top: 20px;
+      }
+
+      .total-row {
+        font-size: 13px;
+        padding: 8px 0;
+        flex-wrap: wrap;
+      }
+
+      .grand-total {
+        font-size: 16px;
+        padding-top: 12px;
+      }
+
+      .grand-total span:last-child {
+        font-size: 20px;
+      }
+
+      .btn-submit {
+        padding: 14px;
+        font-size: 15px;
+        margin-top: 16px;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      textarea,
+      select {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      label {
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      textarea {
+        min-height: 70px;
+      }
+
+      .mensaje {
+        padding: 12px;
+        font-size: 13px;
+      }
+
+      .empty-state {
+        padding: 20px;
+        font-size: 13px;
+      }
+
+      .seccion-cliente {
+        padding: 16px;
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-container {
+        padding: 8px;
+      }
+
+      .card {
+        padding: 12px;
+        border-radius: 12px;
+      }
+
+      .brand {
+        padding: 12px;
+        margin-bottom: 16px;
+      }
+
+      .brand h1 {
+        font-size: 18px;
+      }
+
+      .section-title {
+        font-size: 15px;
+      }
+
+      .total-display {
+        padding: 12px;
+      }
+
+      .total-row {
+        font-size: 12px;
+      }
+
+      .grand-total {
+        font-size: 15px;
+      }
+
+      .grand-total span:last-child {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="main-container">
+   <div class="container">
+    <div class="brand" style="background: #000000; border: none; padding: 40px; display: flex; justify-content: center; align-items: center;"><img src="AUT.png" alt="AUTOMECHANIC GT Logo" style="max-width: 100%; height: auto; max-height: 150px; object-fit: contain;" onerror="this.style.display='none'; this.alt='Logo no disponible';">
+    </div>
+    <div class="card">
+     <form id="formCotizacion"><!-- Información del Vehículo -->
+      <div class="section-title fade-in-section"><i class="fas fa-car"></i> <span>Información del Vehículo</span>
+      </div>
+      <div class="form-grid fade-in-section">
+       <div><label>Marca *</label> <input id="marca" type="text" required placeholder="Ej: Toyota">
+       </div>
+       <div><label>Número VIN *</label> <input id="vin" type="text" required placeholder="Ej: 1HGBH41JXMN109186">
+       </div>
+       <div><label>Modelo *</label> <input id="modelo" type="text" required placeholder="Ej: Corolla">
+       </div>
+       <div><label>Color *</label> <input id="color" type="text" required placeholder="Ej: Blanco">
+       </div>
+       <div><label>Año *</label> <input id="anio" type="number" required placeholder="Ej: 2020">
+       </div>
+       <div><label>Millas *</label> <input id="millas" type="text" required placeholder="Ej: 45,000">
+       </div>
+       <div><label>Tiempo estimado *</label> <input id="tiempoEstimado" type="text" required placeholder="Ej: 2-3 días">
+       </div>
+      </div><!-- Daños -->
+      <div class="form-grid fade-in-section">
+       <div class="full"><label>Daños encontrados *</label> <textarea id="danos" required placeholder="Describa los daños encontrados en el vehículo..."></textarea>
+       </div>
+      </div><!-- Repuestos -->
+      <div class="section-title fade-in-section"><i class="fas fa-cog"></i> <span>Repuestos</span>
+      </div>
+      <div class="dynamic-section fade-in-section">
+       <div id="listaRepuestos"></div>
+       <div class="dynamic-item">
+        <div class="dynamic-item-content">
+         <div><label>Nombre del repuesto *</label> <input id="nombreRepuesto" type="text" placeholder="Ej: Aceite 5W30 marca Shell">
+         </div>
+         <div><label>Precio *</label> <input id="precioRepuesto" type="number" step="0.01" placeholder="0.00">
+         </div>
+        </div>
+        <div style="display: flex; align-items: end;"><button type="button" class="btn btn-add" onclick="agregarRepuesto()"> <i class="fas fa-plus"></i> Agregar </button>
+        </div>
+       </div>
+      </div><!-- Deducciones -->
+      <div class="section-title fade-in-section"><i class="fas fa-minus-circle"></i> <span>Deducciones</span>
+      </div>
+      <div class="dynamic-section fade-in-section">
+       <div id="listaDeducciones"></div>
+       <div class="dynamic-item">
+        <div class="dynamic-item-content">
+         <div><label>Motivo de la deducción</label> <input id="motivoDeduccion" type="text" placeholder="Ej: Descuento cliente frecuente">
+         </div>
+         <div><label>Cantidad</label> <input id="cantidadDeduccion" type="number" step="0.01" placeholder="0.00">
+         </div>
+        </div>
+        <div style="display: flex; align-items: end;"><button type="button" class="btn btn-add" onclick="agregarDeduccion()"> <i class="fas fa-plus"></i> Agregar </button>
+        </div>
+       </div>
+      </div><!-- Mano de Obra -->
+      <div class="section-title fade-in-section"><i class="fas fa-wrench"></i> <span>Mano de Obra</span>
+      </div>
+      <div class="dynamic-section fade-in-section">
+       <div id="listaManoObra"></div>
+       <div class="dynamic-item">
+        <div class="dynamic-item-content">
+         <div><label>Descripción del servicio *</label> <input id="descripcionManoObra" type="text" placeholder="Ej: Cambio de aceite y filtro">
+         </div>
+         <div><label>Costo *</label> <input id="costoManoObra" type="number" step="0.01" placeholder="0.00">
+         </div>
+        </div>
+        <div style="display: flex; align-items: end;"><button type="button" class="btn btn-add" onclick="agregarManoObra()"> <i class="fas fa-plus"></i> Agregar </button>
+        </div>
+       </div>
+      </div><!-- Recomendaciones -->
+      <div class="form-grid fade-in-section">
+       <div class="full"><label>Recomendaciones adicionales</label> <textarea id="recomendaciones" placeholder="Ingrese recomendaciones para el cliente..."></textarea>
+       </div>
+      </div><!-- Resumen Total -->
+      <div class="total-display fade-in-section">
+       <div class="total-row"><span> <i class="fas fa-cog"></i> Total Repuestos </span> <span id="displayTotalRepuestos">$0.00</span>
+       </div>
+       <div class="total-row"><span> <i class="fas fa-minus-circle"></i> Total Deducciones </span> <span id="displayDeducciones">$0.00</span>
+       </div>
+       <div class="total-row"><span> <i class="fas fa-wrench"></i> Mano de Obra </span> <span id="displayManoObra">$0.00</span>
+       </div>
+       <div class="total-row grand-total"><span> <i class="fas fa-dollar-sign"></i> TOTAL A PAGAR </span> <span id="displayTotalPagar">$0.00</span>
+       </div>
+      </div><!-- Botones principales --> <button type="button" class="btn btn-primary btn-submit fade-in-section" onclick="descargarCotizacionBasica()" style="background: linear-gradient(90deg, #6366f1, #8b5cf6); margin-top: 32px;"> <i class="fas fa-download"></i> Descargar Cotización (Español) </button> <button type="button" class="btn btn-primary btn-submit fade-in-section" onclick="descargarCotizacionBasicaIngles()" style="background: linear-gradient(90deg, #10b981, #059669); margin-top: 12px;"> <i class="fas fa-download"></i> Download Quote (English) </button> <button type="button" class="btn btn-primary btn-submit fade-in-section" onclick="abrirGoogleDrive()" style="background: linear-gradient(90deg, #4285f4, #34a853); margin-top: 12px;">
+       <svg style="width: 24px; height: 24px; margin-right: 8px;" viewbox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da" /> <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47" /> <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335" /> <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d" /> <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc" /> <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00" />
+       </svg> Subir a Google Drive </button> <button type="button" class="btn btn-submit btn-finalizar fade-in-section" onclick="mostrarSeccionCliente()"> <i class="fas fa-user-check"></i> Terminar Cotización </button>
+      <div id="mensaje" class="mensaje"></div>
+     </form><!-- Sección Cliente (oculta inicialmente) -->
+     <div id="seccionCliente" class="seccion-cliente">
+      <div class="section-title" style="color: #10b981;"><i class="fas fa-user"></i> <span>Información del Cliente</span>
+      </div>
+      <div class="form-grid">
+       <div>
+        <label>Nombre del Cliente *</label><input id="nombreCliente" type="text" placeholder="Ej: Juan Pérez">
+       </div>
+       <div>
+        <label>Teléfono *</label><input id="telefonoCliente" type="text" placeholder="Ej: +502 1234-5678">
+       </div>
+       <div>
+        <label>Placas *</label><input id="placasVehiculo" type="text" placeholder="Ej: P-123ABC">
+       </div>
+       <div>
+        <label>Fecha *</label><input id="fechaServicio" type="date">
+       </div>
+      </div><button type="button" class="btn btn-primary btn-submit" onclick="descargarCotizacionCompleta()" style="background: linear-gradient(90deg, #6366f1, #8b5cf6);"> <i class="fas fa-download"></i> Descargar Cotización Completa (Español) </button> <button type="button" class="btn btn-primary btn-submit" onclick="descargarCotizacionCompletaIngles()" style="background: linear-gradient(90deg, #10b981, #059669); margin-top: 12px;"> <i class="fas fa-download"></i> Download Complete Quote (English) </button> <button type="button" class="btn btn-primary btn-submit" onclick="abrirGoogleDriveCompleto()" style="background: linear-gradient(90deg, #4285f4, #34a853); margin-top: 12px;">
+       <svg style="width: 24px; height: 24px; margin-right: 8px;" viewbox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da" /> <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47" /> <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335" /> <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d" /> <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc" /> <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00" />
+       </svg> Subir a Google Drive </button> <button type="button" class="btn btn-submit btn-limpiar" onclick="limpiarFormulario()"> <i class="fas fa-broom"></i> Limpiar y Nueva Cotización </button>
+      <div id="mensajeCliente" class="mensaje"></div>
+     </div>
+    </div><!-- Pie de página profesional -->
+    <div style="margin-top: 48px; padding: 40px 24px; background: linear-gradient(135deg, rgba(0,195,255,0.08), rgba(0,195,255,0.02)); border-radius: 16px; border: 1px solid var(--border); text-align: center;">
+     <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px;"><i class="fas fa-tools" style="font-size: 32px; color: var(--accent);"></i>
+      <h2 style="font-size: 28px; font-weight: 700; margin: 0; color: var(--text);">AUTOMECHANIC GT</h2>
+     </div>
+     <p style="color: var(--muted); font-size: 16px; margin: 12px 0; font-weight: 500;">Sistema Profesional de Cotización Automotriz</p>
+     <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+      <p style="color: var(--muted); font-size: 14px; margin: 8px 0;"><i class="fas fa-shield-alt"></i> Cotizaciones profesionales y confiables</p>
+      <p style="color: var(--muted); font-size: 14px; margin: 8px 0;"><i class="fas fa-clock"></i> Servicio rápido y eficiente</p>
+      <p style="color: var(--muted); font-size: 14px; margin: 8px 0;"><i class="fas fa-award"></i> Calidad garantizada en cada trabajo</p>
+     </div>
+     <p style="color: #666; font-size: 12px; margin-top: 24px;">© 2025 AUTOMECHANIC GT - Todos los derechos reservados</p>
+    </div>
+   </div>
+  </div><!-- Canvas oculto para generar el presupuesto -->
+  <canvas id="presupuestoCanvas" style="display:none;"></canvas>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+  // Arrays para almacenar repuestos, deducciones y mano de obra
+  let repuestos = [];
+  let deducciones = [];
+  let manoObra = [];
+
+  function formatMoney(n) {
+    return '$' + Number(n || 0).toFixed(2);
+  }
+
+  function agregarRepuesto() {
+    const nombre = document.getElementById('nombreRepuesto').value.trim().toUpperCase();
+    const precio = parseFloat(document.getElementById('precioRepuesto').value) || 0;
+
+    if (!nombre) {
+      mostrarMensaje('Por favor ingrese el nombre del repuesto', 'error');
+      return;
+    }
+
+    if (precio <= 0) {
+      mostrarMensaje('Por favor ingrese un precio válido', 'error');
+      return;
+    }
+
+    repuestos.push({ nombre, precio });
+    
+    document.getElementById('nombreRepuesto').value = '';
+    document.getElementById('precioRepuesto').value = '';
+    
+    renderizarRepuestos();
+    calcularTotal();
+  }
+
+  function eliminarRepuesto(index) {
+    repuestos.splice(index, 1);
+    renderizarRepuestos();
+    calcularTotal();
+  }
+
+  function renderizarRepuestos() {
+    const lista = document.getElementById('listaRepuestos');
+    
+    if (repuestos.length === 0) {
+      lista.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><br>No hay repuestos agregados</div>';
+      return;
+    }
+
+    lista.innerHTML = repuestos.map((repuesto, index) => `
+      <div class="item-display">
+        <div class="item-name">${repuesto.nombre}</div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="item-price">${formatMoney(repuesto.precio)}</div>
+          <button type="button" class="btn btn-remove" onclick="eliminarRepuesto(${index})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function agregarDeduccion() {
+    const motivo = document.getElementById('motivoDeduccion').value.trim().toUpperCase();
+    const cantidad = parseFloat(document.getElementById('cantidadDeduccion').value) || 0;
+
+    if (!motivo) {
+      mostrarMensaje('Por favor ingrese el motivo de la deducción', 'error');
+      return;
+    }
+
+    if (cantidad <= 0) {
+      mostrarMensaje('Por favor ingrese una cantidad válida', 'error');
+      return;
+    }
+
+    deducciones.push({ motivo, cantidad });
+    
+    document.getElementById('motivoDeduccion').value = '';
+    document.getElementById('cantidadDeduccion').value = '';
+    
+    renderizarDeducciones();
+    calcularTotal();
+  }
+
+  function eliminarDeduccion(index) {
+    deducciones.splice(index, 1);
+    renderizarDeducciones();
+    calcularTotal();
+  }
+
+  function renderizarDeducciones() {
+    const lista = document.getElementById('listaDeducciones');
+    
+    if (deducciones.length === 0) {
+      lista.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><br>No hay deducciones agregadas</div>';
+      return;
+    }
+
+    lista.innerHTML = deducciones.map((deduccion, index) => `
+      <div class="item-display">
+        <div class="item-name">${deduccion.motivo}</div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="item-price">${formatMoney(deduccion.cantidad)}</div>
+          <button type="button" class="btn btn-remove" onclick="eliminarDeduccion(${index})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function agregarManoObra() {
+    const descripcion = document.getElementById('descripcionManoObra').value.trim().toUpperCase();
+    const costo = parseFloat(document.getElementById('costoManoObra').value) || 0;
+
+    if (!descripcion) {
+      mostrarMensaje('Por favor ingrese la descripción del servicio', 'error');
+      return;
+    }
+
+    if (costo <= 0) {
+      mostrarMensaje('Por favor ingrese un costo válido', 'error');
+      return;
+    }
+
+    manoObra.push({ descripcion, costo });
+    
+    document.getElementById('descripcionManoObra').value = '';
+    document.getElementById('costoManoObra').value = '';
+    
+    renderizarManoObra();
+    calcularTotal();
+  }
+
+  function eliminarManoObra(index) {
+    manoObra.splice(index, 1);
+    renderizarManoObra();
+    calcularTotal();
+  }
+
+  function renderizarManoObra() {
+    const lista = document.getElementById('listaManoObra');
+    
+    if (manoObra.length === 0) {
+      lista.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><br>No hay servicios de mano de obra agregados</div>';
+      return;
+    }
+
+    lista.innerHTML = manoObra.map((servicio, index) => `
+      <div class="item-display">
+        <div class="item-name">${servicio.descripcion}</div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="item-price">${formatMoney(servicio.costo)}</div>
+          <button type="button" class="btn btn-remove" onclick="eliminarManoObra(${index})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function calcularTotal() {
+    const totalRepuestos = repuestos.reduce((sum, r) => sum + r.precio, 0);
+    const totalDeducciones = deducciones.reduce((sum, d) => sum + d.cantidad, 0);
+    const totalManoObra = manoObra.reduce((sum, m) => sum + m.costo, 0);
+
+    const totalPagar = (totalRepuestos - totalDeducciones) + totalManoObra;
+
+    document.getElementById('displayTotalRepuestos').textContent = formatMoney(totalRepuestos);
+    document.getElementById('displayDeducciones').textContent = formatMoney(totalDeducciones);
+    document.getElementById('displayManoObra').textContent = formatMoney(totalManoObra);
+    document.getElementById('displayTotalPagar').textContent = formatMoney(totalPagar);
+
+    return totalPagar;
+  }
+
+  function mostrarSeccionCliente() {
+    const marca = document.getElementById('marca').value;
+    const vin = document.getElementById('vin').value;
+    const modelo = document.getElementById('modelo').value;
+
+    if (!marca || !vin || !modelo) {
+      mostrarMensaje('Por favor complete los datos del vehículo antes de continuar', 'error');
+      return;
+    }
+
+    if (repuestos.length === 0) {
+      mostrarMensaje('Debe agregar al menos un repuesto', 'error');
+      return;
+    }
+
+    if (manoObra.length === 0) {
+      mostrarMensaje('Debe agregar al menos un servicio de mano de obra', 'error');
+      return;
+    }
+
+    document.getElementById('seccionCliente').style.display = 'block';
+    document.getElementById('seccionCliente').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function limpiarFormulario() {
+    repuestos = [];
+    deducciones = [];
+    manoObra = [];
+
+    document.getElementById('formCotizacion').reset();
+    document.getElementById('nombreCliente').value = '';
+    document.getElementById('telefonoCliente').value = '';
+    document.getElementById('placasVehiculo').value = '';
+    document.getElementById('fechaServicio').value = '';
+
+    document.getElementById('seccionCliente').style.display = 'none';
+    document.getElementById('mensaje').style.display = 'none';
+    document.getElementById('mensajeCliente').style.display = 'none';
+
+    renderizarRepuestos();
+    renderizarDeducciones();
+    renderizarManoObra();
+    calcularTotal();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    mostrarMensaje('✓ Formulario limpiado. Listo para nueva cotización', 'exito');
+  }
+
+  function mostrarMensaje(texto, tipo) {
+    const m = document.getElementById('mensaje');
+    m.className = 'mensaje ' + tipo;
+    m.innerHTML = '<i class="fas fa-' + (tipo === 'exito' ? 'check-circle' : 'exclamation-circle') + '"></i> ' + texto;
+    m.style.display = 'block';
+    setTimeout(() => m.style.display = 'none', 5000);
+  }
+
+  function mostrarMensajeCliente(texto, tipo) {
+    const m = document.getElementById('mensajeCliente');
+    m.className = 'mensaje ' + tipo;
+    m.innerHTML = '<i class="fas fa-' + (tipo === 'exito' ? 'check-circle' : 'exclamation-circle') + '"></i> ' + texto;
+    m.style.display = 'block';
+    setTimeout(() => m.style.display = 'none', 5000);
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    const words = text.split(' ');
+    const lines = [];
+    let currentLine = '';
+
+    words.forEach(word => {
+      const testLine = currentLine + (currentLine ? ' ' : '') + word;
+      const metrics = ctx.measureText(testLine);
+      
+      if (metrics.width > maxWidth && currentLine) {
+        lines.push(currentLine);
+        currentLine = word;
+      } else {
+        currentLine = testLine;
+      }
+    });
+    
+    if (currentLine) {
+      lines.push(currentLine);
+    }
+
+    return lines;
+  }
+
+  function descargarCotizacionBasica() {
+    generarPresupuesto(false, 'es');
+  }
+
+  function descargarCotizacionBasicaIngles() {
+    generarPresupuesto(false, 'en');
+  }
+
+  function descargarCotizacionCompleta() {
+    const nombreCliente = document.getElementById('nombreCliente').value.trim();
+    const telefonoCliente = document.getElementById('telefonoCliente').value.trim();
+    const placasVehiculo = document.getElementById('placasVehiculo').value.trim();
+    const fechaServicio = document.getElementById('fechaServicio').value;
+
+    if (!nombreCliente || !telefonoCliente || !placasVehiculo || !fechaServicio) {
+      mostrarMensajeCliente('Por favor complete todos los datos del cliente', 'error');
+      return;
+    }
+
+    generarPresupuesto(true, 'es');
+  }
+
+  function descargarCotizacionCompletaIngles() {
+    const nombreCliente = document.getElementById('nombreCliente').value.trim();
+    const telefonoCliente = document.getElementById('telefonoCliente').value.trim();
+    const placasVehiculo = document.getElementById('placasVehiculo').value.trim();
+    const fechaServicio = document.getElementById('fechaServicio').value;
+
+    if (!nombreCliente || !telefonoCliente || !placasVehiculo || !fechaServicio) {
+      mostrarMensajeCliente('Please complete all customer information', 'error');
+      return;
+    }
+
+    generarPresupuesto(true, 'en');
+  }
+
+  function abrirGoogleDrive() {
+    const vin = document.getElementById('vin').value.trim().toUpperCase();
+    
+    if (!vin) {
+      mostrarMensaje('Por favor ingrese el número VIN primero', 'error');
+      return;
+    }
+
+    // Abrir carpeta específica de Google Drive
+    window.open('https://drive.google.com/drive/folders/1azhqMiFzDI06uatJU70I9Quyqc9b7PCE', '_blank', 'noopener,noreferrer');
+    
+    mostrarMensaje(`✓ Abriendo carpeta de Google Drive. Recuerde nombrar el archivo con el VIN: ${vin}`, 'exito');
+  }
+
+  function abrirGoogleDriveCompleto() {
+    const vin = document.getElementById('vin').value.trim().toUpperCase();
+    const nombreCliente = document.getElementById('nombreCliente').value.trim().toUpperCase();
+    
+    if (!vin) {
+      mostrarMensajeCliente('Por favor ingrese el número VIN primero', 'error');
+      return;
+    }
+
+    // Abrir carpeta específica de Google Drive
+    window.open('https://drive.google.com/drive/folders/1azhqMiFzDI06uatJU70I9Quyqc9b7PCE', '_blank', 'noopener,noreferrer');
+    
+    let mensaje = `✓ Abriendo carpeta de Google Drive. Recuerde nombrar el archivo con el VIN: ${vin}`;
+    if (nombreCliente) {
+      mensaje += ` - Cliente: ${nombreCliente}`;
+    }
+    
+    mostrarMensajeCliente(mensaje, 'exito');
+  }
+
+  function generarPresupuesto(incluirCliente, idioma) {
+    const marca = document.getElementById('marca').value.toUpperCase();
+    const vin = document.getElementById('vin').value.toUpperCase();
+    const modelo = document.getElementById('modelo').value.toUpperCase();
+    const color = document.getElementById('color').value.toUpperCase();
+    const anio = document.getElementById('anio').value;
+    const millas = document.getElementById('millas').value.toUpperCase();
+    const tiempoEstimado = document.getElementById('tiempoEstimado').value.toUpperCase();
+    const danos = document.getElementById('danos').value.toUpperCase();
+    const recomendaciones = document.getElementById('recomendaciones').value.toUpperCase();
+    const nombreCliente = document.getElementById('nombreCliente').value.toUpperCase() || '';
+    const telefonoCliente = document.getElementById('telefonoCliente').value.toUpperCase() || '';
+    const placasVehiculo = document.getElementById('placasVehiculo').value.toUpperCase() || '';
+    const fechaServicio = document.getElementById('fechaServicio').value || '';
+
+    if (!marca || !vin || !modelo) {
+      if (incluirCliente) {
+        mostrarMensajeCliente(idioma === 'es' ? 'Por favor complete los datos del vehículo' : 'Please complete vehicle information', 'error');
+      } else {
+        mostrarMensaje(idioma === 'es' ? 'Por favor complete los datos del vehículo' : 'Please complete vehicle information', 'error');
+      }
+      return;
+    }
+
+    const canvas = document.getElementById('presupuestoCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Formato carta vertical: 8.5" x 11" a 300 DPI
+    canvas.width = 2550;  // 8.5 pulgadas
+    canvas.height = 3300; // 11 pulgadas
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Encabezado con fondo negro y logo
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, canvas.width, 300);
+
+    // Cargar y dibujar el logo AUT.png en la izquierda
+    const logo = new Image();
+    logo.src = 'AUT.png';
+    
+    // Calcular dimensiones proporcionales del logo
+    const logoAspectRatio = 3200 / 1792; // ancho/alto original
+    const logoHeight = 200;
+    const logoWidth = logoHeight * logoAspectRatio;
+    const logoX = 80;
+    const logoY = 50;
+    
+    ctx.drawImage(logo, logoX, logoY, logoWidth, logoHeight);
+    
+    // Título en el centro
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 62px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(idioma === 'es' ? 'PRESUPUESTO DE REPARACIÓN' : 'REPAIR QUOTE', canvas.width / 2, 160);
+    
+    // Información de fechas en el encabezado (lado derecho)
+    const fechaHoy = new Date();
+    const fechaVencimiento = new Date(fechaHoy);
+    fechaVencimiento.setDate(fechaVencimiento.getDate() + 5);
+    
+    const fechaEmision = fechaHoy.toLocaleDateString(idioma === 'es' ? 'es-GT' : 'en-US', { 
+      day: '2-digit',
+      month: 'long', 
+      year: 'numeric'
+    });
+    
+    const fechaValidez = fechaVencimiento.toLocaleDateString(idioma === 'es' ? 'es-GT' : 'en-US', { 
+      day: '2-digit',
+      month: 'long', 
+      year: 'numeric'
+    });
+    
+    ctx.textAlign = 'right';
+    ctx.font = '28px Arial';
+    ctx.fillStyle = '#cccccc';
+    ctx.fillText(idioma === 'es' ? 'Fecha de emisión:' : 'Issue date:', canvas.width - 80, 100);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 30px Arial';
+    ctx.fillText(fechaEmision, canvas.width - 80, 140);
+    
+    ctx.font = '28px Arial';
+    ctx.fillStyle = '#cccccc';
+    ctx.fillText(idioma === 'es' ? 'Válido hasta:' : 'Valid until:', canvas.width - 80, 200);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 30px Arial';
+    ctx.fillText(fechaValidez, canvas.width - 80, 240);
+    
+    ctx.textAlign = 'left';
+
+    let y = 360;
+
+    if (incluirCliente && (nombreCliente || telefonoCliente || placasVehiculo || fechaServicio)) {
+      ctx.fillStyle = '#1a1a1a';
+      ctx.font = 'bold 50px Arial';
+      ctx.fillText(idioma === 'es' ? 'INFORMACIÓN DEL CLIENTE' : 'CUSTOMER INFORMATION', 80, y);
+      
+      // Línea con degradado
+      const lineGradient = ctx.createLinearGradient(80, y + 10, canvas.width - 80, y + 10);
+      lineGradient.addColorStop(0, '#00c3ff');
+      lineGradient.addColorStop(1, '#0088cc');
+      ctx.strokeStyle = lineGradient;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(80, y + 10);
+      ctx.lineTo(canvas.width - 80, y + 10);
+      ctx.stroke();
+      y += 80;
+
+      const recuadroWidth = (canvas.width - 240) / 4;
+      let xPos = 80;
+
+      const labels = idioma === 'es' 
+        ? [['CLIENTE', nombreCliente], ['TELÉFONO', telefonoCliente], ['PLACAS', placasVehiculo], ['FECHA', fechaServicio ? new Date(fechaServicio + 'T00:00:00').toLocaleDateString('es-GT') : '']]
+        : [['CUSTOMER', nombreCliente], ['PHONE', telefonoCliente], ['LICENSE', placasVehiculo], ['DATE', fechaServicio ? new Date(fechaServicio + 'T00:00:00').toLocaleDateString('en-US') : '']];
+
+      labels.forEach(([label, value]) => {
+        if (value) {
+          ctx.fillStyle = '#666666';
+          ctx.font = 'bold 26px Arial';
+          ctx.fillText(label, xPos + 20, y);
+          
+          ctx.fillStyle = '#000000';
+          ctx.font = 'bold 36px Arial';
+          const lineasValor = wrapText(ctx, value, recuadroWidth - 40);
+          let lineY = y + 45;
+          lineasValor.forEach(linea => {
+            ctx.fillText(linea, xPos + 20, lineY);
+            lineY += 45;
+          });
+          
+          xPos += recuadroWidth + 20;
+        }
+      });
+      
+      y += 180;
+    }
+
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 50px Arial';
+    ctx.fillText(idioma === 'es' ? 'INFORMACIÓN DEL VEHÍCULO' : 'VEHICLE INFORMATION', 80, y);
+    
+    // Línea negra
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(80, y + 10);
+    ctx.lineTo(canvas.width - 80, y + 10);
+    ctx.stroke();
+    y += 60;
+
+    const recuadroWidth = (canvas.width - 280) / 5;
+    const recuadroHeight = 145;
+    let xPos = 80;
+
+    const vehiculoLabels = idioma === 'es'
+      ? [['MARCA', marca], ['MODELO', modelo], ['AÑO', anio], ['COLOR', color], ['MILLAS', millas]]
+      : [['MAKE', marca], ['MODEL', modelo], ['YEAR', anio], ['COLOR', color], ['MILES', millas]];
+
+    vehiculoLabels.forEach(([label, value]) => {
+      // Fondo del recuadro
+      ctx.fillStyle = '#f5f5f5';
+      ctx.fillRect(xPos, y, recuadroWidth, recuadroHeight);
+      
+      // Borde del recuadro
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(xPos, y, recuadroWidth, recuadroHeight);
+      
+      ctx.fillStyle = '#666666';
+      ctx.font = 'bold 26px Arial';
+      ctx.fillText(label, xPos + 20, y + 48);
+      
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 36px Arial';
+      const textoCorto = value.toString().length > 11 ? value.toString().substring(0, 11) + '...' : value;
+      ctx.fillText(textoCorto, xPos + 20, y + 100);
+      
+      xPos += recuadroWidth + 20;
+    });
+    
+    y += recuadroHeight + 45;
+    
+    // Fondo para VIN y tiempo
+    ctx.fillStyle = '#f5f5f5';
+    ctx.fillRect(80, y - 10, canvas.width - 160, 70);
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(80, y - 10, canvas.width - 160, 70);
+    
+    ctx.fillStyle = '#666666';
+    ctx.font = 'bold 32px Arial';
+    ctx.fillText('VIN: ', 100, y + 35);
+    ctx.fillStyle = '#000000';
+    ctx.fillText(vin, 200, y + 35);
+    
+    ctx.fillStyle = '#666666';
+    ctx.fillText(idioma === 'es' ? 'Tiempo Estimado: ' : 'Estimated Time: ', canvas.width - 880, y + 35);
+    ctx.fillStyle = '#000000';
+    ctx.fillText(tiempoEstimado, canvas.width - 480, y + 35);
+    
+    y += 100;
+
+    const startYDanos = y;
+    
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 44px Arial';
+    ctx.fillText(idioma === 'es' ? 'DAÑOS ENCONTRADOS' : 'DAMAGES FOUND', 80, y);
+    y += 55;
+
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 36px Arial';
+    const danosLineas = wrapText(ctx, danos, 1050);
+    danosLineas.forEach(linea => {
+      ctx.fillText(linea, 80, y);
+      y += 50;
+    });
+
+    const endYDanos = y + 20;
+
+    let endYRecomendaciones = startYDanos;
+    if (recomendaciones && recomendaciones.trim()) {
+      y = startYDanos;
+      const colRecX = 1320;
+      
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 44px Arial';
+      ctx.fillText(idioma === 'es' ? 'RECOMENDACIONES' : 'RECOMMENDATIONS', colRecX, y);
+      y += 55;
+
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 36px Arial';
+      const recomendacionesLineas = wrapText(ctx, recomendaciones, 1050);
+      recomendacionesLineas.forEach(linea => {
+        ctx.fillText(linea, colRecX, y);
+        y += 50;
+      });
+
+      endYRecomendaciones = y + 20;
+    }
+
+    y = Math.max(endYDanos, endYRecomendaciones) + 60;
+
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 46px Arial';
+    ctx.fillText(idioma === 'es' ? 'REPUESTOS' : 'PARTS', 80, y);
+    
+    // Línea negra
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(80, y + 15);
+    ctx.lineTo(canvas.width - 80, y + 15);
+    ctx.stroke();
+    y += 60;
+
+    if (repuestos.length > 0) {
+      ctx.font = 'bold 36px Arial';
+      let colorAlternado = false;
+      
+      repuestos.forEach(repuesto => {
+        const precio = formatMoney(repuesto.precio);
+        const nombreCompleto = '• ' + repuesto.nombre;
+        const lineasNombre = wrapText(ctx, nombreCompleto, 1750);
+        
+        // Fondo alternado
+        const alturaItem = lineasNombre.length > 1 ? (lineasNombre.length + 1) * 50 : 50;
+        ctx.fillStyle = colorAlternado ? '#f9f9f9' : '#ffffff';
+        ctx.fillRect(80, y - 35, canvas.width - 160, alturaItem + 20);
+        colorAlternado = !colorAlternado;
+        
+        ctx.fillStyle = '#000000';
+        ctx.fillText(lineasNombre[0], 120, y);
+        
+        // Si hay una sola línea, el precio va en la misma línea
+        if (lineasNombre.length === 1) {
+          ctx.fillStyle = '#000000';
+          ctx.fillText(precio, canvas.width - 350, y);
+          y += 50;
+        } else {
+          // Si hay múltiples líneas, primero mostramos todas las líneas del nombre
+          y += 50;
+          ctx.fillStyle = '#000000';
+          for (let i = 1; i < lineasNombre.length; i++) {
+            ctx.fillText('  ' + lineasNombre[i], 120, y);
+            y += 50;
+          }
+          // Luego el precio en la siguiente línea
+          ctx.fillStyle = '#000000';
+          ctx.fillText(precio, canvas.width - 350, y);
+          y += 50;
+        }
+        
+        y += 15;
+      });
+    } else {
+      ctx.fillStyle = '#666666';
+      ctx.font = 'bold 36px Arial';
+      ctx.fillText(idioma === 'es' ? 'NO SE AGREGARON REPUESTOS' : 'NO PARTS ADDED', 120, y);
+      y += 50;
+    }
+
+    y += 50;
+
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 46px Arial';
+    ctx.fillText(idioma === 'es' ? 'MANO DE OBRA' : 'LABOR', 80, y);
+    
+    // Línea negra
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(80, y + 15);
+    ctx.lineTo(canvas.width - 80, y + 15);
+    ctx.stroke();
+    y += 60;
+
+    if (manoObra.length > 0) {
+      ctx.font = 'bold 36px Arial';
+      let colorAlternado = false;
+      
+      manoObra.forEach(servicio => {
+        const costo = formatMoney(servicio.costo);
+        const descripcionCompleta = '• ' + servicio.descripcion;
+        const lineasDescripcion = wrapText(ctx, descripcionCompleta, 1750);
+        
+        // Fondo alternado
+        const alturaItem = lineasDescripcion.length > 1 ? (lineasDescripcion.length + 1) * 50 : 50;
+        ctx.fillStyle = colorAlternado ? '#f9f9f9' : '#ffffff';
+        ctx.fillRect(80, y - 35, canvas.width - 160, alturaItem + 20);
+        colorAlternado = !colorAlternado;
+        
+        ctx.fillStyle = '#000000';
+        ctx.fillText(lineasDescripcion[0], 120, y);
+        
+        // Si hay una sola línea, el precio va en la misma línea
+        if (lineasDescripcion.length === 1) {
+          ctx.fillStyle = '#000000';
+          ctx.fillText(costo, canvas.width - 350, y);
+          y += 50;
+        } else {
+          // Si hay múltiples líneas, primero mostramos todas las líneas de la descripción
+          y += 50;
+          ctx.fillStyle = '#000000';
+          for (let i = 1; i < lineasDescripcion.length; i++) {
+            ctx.fillText('  ' + lineasDescripcion[i], 120, y);
+            y += 50;
+          }
+          // Luego el precio en la siguiente línea
+          ctx.fillStyle = '#000000';
+          ctx.fillText(costo, canvas.width - 350, y);
+          y += 50;
+        }
+        
+        y += 15;
+      });
+    } else {
+      ctx.fillStyle = '#666666';
+      ctx.font = 'bold 36px Arial';
+      ctx.fillText(idioma === 'es' ? 'NO SE AGREGARON SERVICIOS' : 'NO LABOR SERVICES ADDED', 120, y);
+      y += 50;
+    }
+
+    y += 50;
+
+    if (deducciones.length > 0) {
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 46px Arial';
+      ctx.fillText(idioma === 'es' ? 'DEDUCCIONES' : 'DEDUCTIONS', 80, y);
+      
+      // Línea negra
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(80, y + 15);
+      ctx.lineTo(canvas.width - 80, y + 15);
+      ctx.stroke();
+      y += 60;
+
+      ctx.font = 'bold 36px Arial';
+      let colorAlternado = false;
+      
+      deducciones.forEach(deduccion => {
+        const cantidad = formatMoney(deduccion.cantidad);
+        const motivoCompleto = '• ' + deduccion.motivo;
+        const lineasMotivo = wrapText(ctx, motivoCompleto, 1750);
+        
+        // Fondo alternado
+        const alturaItem = lineasMotivo.length > 1 ? (lineasMotivo.length + 1) * 50 : 50;
+        ctx.fillStyle = colorAlternado ? '#f9f9f9' : '#ffffff';
+        ctx.fillRect(80, y - 35, canvas.width - 160, alturaItem + 20);
+        colorAlternado = !colorAlternado;
+        
+        ctx.fillStyle = '#000000';
+        ctx.fillText(lineasMotivo[0], 120, y);
+        
+        // Si hay una sola línea, el precio va en la misma línea
+        if (lineasMotivo.length === 1) {
+          ctx.fillStyle = '#000000';
+          ctx.fillText('- ' + cantidad, canvas.width - 350, y);
+          y += 50;
+        } else {
+          // Si hay múltiples líneas, primero mostramos todas las líneas del motivo
+          y += 50;
+          ctx.fillStyle = '#000000';
+          for (let i = 1; i < lineasMotivo.length; i++) {
+            ctx.fillText('  ' + lineasMotivo[i], 120, y);
+            y += 50;
+          }
+          // Luego el precio en la siguiente línea
+          ctx.fillStyle = '#000000';
+          ctx.fillText('- ' + cantidad, canvas.width - 350, y);
+          y += 50;
+        }
+        
+        y += 15;
+      });
+
+      y += 50;
+    }
+
+    const totalRepuestos = repuestos.reduce((sum, r) => sum + r.precio, 0);
+    const totalDeducciones = deducciones.reduce((sum, d) => sum + d.cantidad, 0);
+    const totalManoObra = manoObra.reduce((sum, m) => sum + m.costo, 0);
+    const totalPagar = (totalRepuestos - totalDeducciones) + totalManoObra;
+
+    // Fondo negro para el total
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(80, y, canvas.width - 160, 320);
+    
+    // Borde del recuadro total
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(80, y, canvas.width - 160, 320);
+    
+    y += 75;
+
+    ctx.fillStyle = '#cccccc';
+    ctx.font = 'bold 38px Arial';
+    
+    const resumenLabels = idioma === 'es'
+      ? [['Subtotal Repuestos:', formatMoney(totalRepuestos)], ['Deducciones:', '- ' + formatMoney(totalDeducciones)], ['Mano de Obra:', formatMoney(totalManoObra)]]
+      : [['Parts Subtotal:', formatMoney(totalRepuestos)], ['Deductions:', '- ' + formatMoney(totalDeducciones)], ['Labor:', formatMoney(totalManoObra)]];
+
+    resumenLabels.forEach(([label, value]) => {
+      ctx.fillStyle = '#cccccc';
+      ctx.fillText(label, 140, y);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(value, canvas.width - 380, y);
+      y += 52;
+    });
+
+    y += 20;
+    
+    // Línea divisoria con degradado
+    const dividerGradient = ctx.createLinearGradient(140, y, canvas.width - 140, y);
+    dividerGradient.addColorStop(0, 'transparent');
+    dividerGradient.addColorStop(0.5, '#00c3ff');
+    dividerGradient.addColorStop(1, 'transparent');
+    ctx.strokeStyle = dividerGradient;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(140, y);
+    ctx.lineTo(canvas.width - 140, y);
+    ctx.stroke();
+    y += 65;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 54px Arial';
+    ctx.fillText(idioma === 'es' ? 'TOTAL A PAGAR:' : 'TOTAL AMOUNT:', 140, y);
+    
+    // Total con color destacado
+    ctx.fillStyle = '#00ff88';
+    ctx.font = 'bold 62px Arial';
+    ctx.fillText(formatMoney(totalPagar), canvas.width - 550, y);
+
+    y = canvas.height - 150;
+
+    // Fondo del pie de página
+    ctx.fillStyle = '#f5f5f5';
+    ctx.fillRect(0, y - 30, canvas.width, 180);
+    
+    // Línea superior
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, y - 30, canvas.width, 3);
+
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 36px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(idioma === 'es' ? 'Gracias por confiar en nuestros servicios - AUTOMECHANIC GT' : 'Thank you for trusting our services - AUTOMECHANIC GT', canvas.width / 2, y + 20);
+    ctx.font = '30px Arial';
+    ctx.fillStyle = '#666666';
+    ctx.fillText(idioma === 'es' ? 'Sistema Profesional de Cotización Automotriz' : 'Professional Automotive Quotation System', canvas.width / 2, y + 65);
+    
+    // Información de contacto adicional
+    ctx.font = '26px Arial';
+    ctx.fillStyle = '#888888';
+    ctx.fillText(idioma === 'es' ? 'Documento generado digitalmente - No requiere firma' : 'Digitally generated document - Signature not required', canvas.width / 2, y + 105);
+
+    let nombreArchivo = idioma === 'es' ? `Presupuesto_${modelo.replace(/\s+/g, '_')}_VIN_${vin}` : `Quote_${modelo.replace(/\s+/g, '_')}_VIN_${vin}`;
+    if (incluirCliente && nombreCliente) {
+      nombreArchivo += `_${nombreCliente.replace(/\s+/g, '_')}`;
+    }
+    nombreArchivo += '.jpg';
+    
+    canvas.toBlob(function(blob) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = nombreArchivo;
+      link.href = url;
+      link.click();
+      URL.revokeObjectURL(url);
+      
+      if (incluirCliente) {
+        mostrarMensajeCliente(idioma === 'es' ? '✓ Cotización completa descargada exitosamente' : '✓ Complete quote downloaded successfully', 'exito');
+      } else {
+        mostrarMensaje(idioma === 'es' ? '✓ Cotización descargada exitosamente' : '✓ Quote downloaded successfully', 'exito');
+      }
+    }, 'image/jpeg', 0.95);
+  }
+
+  // Inicializar visualización
+  renderizarRepuestos();
+  renderizarDeducciones();
+  renderizarManoObra();
+  calcularTotal();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a9fbb7ee6634b0a',t:'MTc2NTA2NTUxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
